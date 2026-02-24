@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UtoFilms | Realidades Aumentadas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@400;700;800&display=swap');
+
+        :root {
+            --neon-green: #ccff00;
+            --deep-black: #080808;
+            --electric-purple: #7000ff;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--deep-black);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .accent-font {
+            font-family: 'Syne', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Textura de grano de película */
+        .grain::before {
+            content: "";
+            position: fixed;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_stop_noise.png");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 999;
+            animation: noise 0.2s infinite;
+        }
+
+        @keyframes noise {
+            0% { transform: translate(0,0) }
+            10% { transform: translate(-5%,-5%) }
+            20% { transform: translate(-10%,5%) }
+            30% { transform: translate(5%,-10%) }
+            40% { transform: translate(-5%,15%) }
+            50% { transform: translate(-10%,5%) }
+            60% { transform: translate(15%,0) }
+            70% { transform: translate(0,10%) }
+            80% { transform: translate(-15%,0) }
+            90% { transform: translate(10%,5%) }
+            100% { transform: translate(5%,0) }
+        }
+
+        .outline-text {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+            color: transparent;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .brutalist-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .brutalist-card:hover {
+            background: var(--neon-green);
+            color: var(--deep-black);
+            border-color: var(--neon-green);
+            transform: scale(1.02);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+
+        .magnetic-btn:hover {
+            transform: skewX(-10deg);
+        }
+
+        /* Barra de progreso de scroll */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--neon-green);
+            z-index: 100;
+            width: 0%;
+        }
+    </style>
+</head>
+<body class="grain">
+
+    <div id="progress-bar"></div>
+
+    <!-- Navigation Lateral -->
+    <nav class="fixed left-0 top-0 h-full w-20 hidden lg:flex flex-col justify-between items-center py-10 border-r border-white/10 z-[60] bg-black">
+        <div class="rotate-[-90deg] origin-center font-bold tracking-tighter text-xl w-32">
+            UTO<span class="text-[var(--neon-green)]">FILMS</span>
+        </div>
+        <div class="flex flex-col gap-8 items-center">
+            <a href="#inicio" class="hover:text-[var(--neon-green)] transition-all"><i data-lucide="home"></i></a>
+            <a href="#galeria" class="hover:text-[var(--neon-green)] transition-all"><i data-lucide="aperture"></i></a>
+            <a href="#equipo" class="hover:text-[var(--neon-green)] transition-all"><i data-lucide="users"></i></a>
+            <a href="#contacto" class="hover:text-[var(--neon-green)] transition-all"><i data-lucide="mail"></i></a>
+        </div>
+        <div class="text-[10px] text-gray-500 rotate-90">2026©</div>
+    </nav>
+
+    <!-- Header Mobile -->
+    <header class="lg:hidden fixed w-full p-6 flex justify-between items-center z-[60] bg-black/80 backdrop-blur-md">
+        <div class="font-bold tracking-tighter text-xl">UTO<span class="text-[var(--neon-green)]">FILMS</span></div>
+        <button id="menu-toggle"><i data-lucide="menu"></i></button>
+    </header>
+
+    <main class="lg:ml-20">
+        <!-- Hero Section con Tipografía Gigante -->
+        <section id="inicio" class="min-h-screen flex flex-col justify-end p-10 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center z-0 opacity-10 pointer-events-none">
+                <h1 class="text-[25vw] font-black leading-none outline-text">UTOPIA</h1>
+            </div>
+            
+            <div class="relative z-10 max-w-6xl">
+                <h2 class="text-7xl md:text-9xl font-black mb-8 leading-[0.8] tracking-tighter">
+                    CREAMOS <br> <span class="text-[var(--neon-green)]">EL FUTURO</span> <br> VISUAL
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-end">
+                    <p class="text-xl text-gray-400 font-light">
+                        Estudio de producción audiovisual donde la técnica se encuentra con la alucinación. No hacemos videos, construimos legados ópticos.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#galeria" class="magnetic-btn px-10 py-5 bg-[var(--neon-green)] text-black font-bold uppercase text-sm tracking-widest">Ver Reel 2026</a>
+                        <a href="#contacto" class="magnetic-btn px-10 py-5 border border-white/20 font-bold uppercase text-sm tracking-widest hover:bg-white hover:text-black">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Divider -->
+        <div class="py-6 bg-[var(--neon-green)] text-black overflow-hidden border-y border-black">
+            <div class="marquee flex gap-10 items-center font-black text-2xl">
+                <span>ANDRES CREATIVE</span> <i data-lucide="zap"></i>
+                <span>RONALD LIGHTING</span> <i data-lucide="zap"></i>
+                <span>DIEGO SONIC</span> <i data-lucide="zap"></i>
+                <span>VISUALIZING UTOPIAS</span> <i data-lucide="zap"></i>
+                <span>ANDRES CREATIVE</span> <i data-lucide="zap"></i>
+                <span>RONALD LIGHTING</span> <i data-lucide="zap"></i>
+                <span>DIEGO SONIC</span> <i data-lucide="zap"></i>
+                <span>VISUALIZING UTOPIAS</span> <i data-lucide="zap"></i>
+            </div>
+        </div>
+
+        <!-- Galería de Impacto -->
+        <section id="galeria" class="py-32 px-10">
+            <div class="mb-20 flex flex-col md:flex-row justify-between items-baseline border-b border-white/10 pb-10">
+                <h2 class="text-6xl font-black italic">Showcase</h2>
+                <p class="text-[var(--neon-green)] uppercase tracking-[0.5em] text-xs">Obras Seleccionadas</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-8 group relative h-[600px] overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=1200" alt="Work 1" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 transition-all">
+                        <h3 class="text-4xl font-black">NEON GENESIS</h3>
+                        <p class="text-[var(--neon-green)]">Comercial / VFX</p>
+                    </div>
+                </div>
+                <div class="md:col-span-4 group relative h-[600px] overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1492112007959-c35ae067c37b?auto=format&fit=crop&q=80&w=800" alt="Work 2" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                        <i data-lucide="play-circle" class="w-20 h-20 text-[var(--neon-green)]"></i>
+                    </div>
+                </div>
+                <div class="md:col-span-4 group relative h-[400px] overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=800" alt="Work 3" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="md:col-span-8 group relative h-[400px] overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200" alt="Work 4" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-6 right-6 p-4 bg-[var(--neon-green)] text-black font-bold">LÍQUID VISUALS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Brutalistas -->
+        <section id="productos" class="py-32 px-10 bg-white text-black">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-8xl font-black mb-20 tracking-tighter leading-none">NUESTROS <br> ARTIFACTS</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+                    <div class="p-10 border border-black group brutalist-card cursor-pointer">
+                        <span class="text-4xl font-black mb-10 block italic">01</span>
+                        <h3 class="text-2xl font-black mb-4">PRODUCTION 360</h3>
+                        <p class="text-sm opacity-70 mb-10">Desde el guion hasta el master final. Control total de la narrativa utópica.</p>
+                        <i data-lucide="arrow-up-right" class="group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                    <div class="p-10 border border-black group brutalist-card cursor-pointer">
+                        <span class="text-4xl font-black mb-10 block italic">02</span>
+                        <h3 class="text-2xl font-black mb-4">POST-MODERN VFX</h3>
+                        <p class="text-sm opacity-70 mb-10">Realidades distorsionadas y efectos visuales que desafían la física.</p>
+                        <i data-lucide="arrow-up-right" class="group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                    <div class="p-10 border border-black group brutalist-card cursor-pointer">
+                        <span class="text-4xl font-black mb-10 block italic">03</span>
+                        <h3 class="text-2xl font-black mb-4">SONIC LANDSCAPES</h3>
+                        <p class="text-sm opacity-70 mb-10">Ingeniería sonora de alta fidelidad diseñada por Diego para inmersión total.</p>
+                        <i data-lucide="arrow-up-right" class="group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- El Equipo (Powerhouse) -->
+        <section id="equipo" class="py-32 px-10">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-20">
+                <div class="flex-1 sticky top-32 h-fit">
+                    <h2 class="text-7xl font-black mb-6">EL <br> NÚCLEO</h2>
+                    <p class="text-gray-500 uppercase tracking-widest text-xs">Mentes maestras tras el lente</p>
+                </div>
+                <div class="flex-[2] space-y-32">
+                    <!-- Member Andres -->
+                    <div class="flex flex-col md:flex-row gap-10 items-center reveal">
+                        <div class="w-full md:w-80 h-[450px] bg-gray-900 border-l-4 border-[var(--neon-green)] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400" alt="Andres" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-5xl font-black mb-2 italic">ANDRES</h3>
+                            <span class="text-[var(--neon-green)] font-bold text-sm tracking-[0.3em] block mb-6">CHIEF CREATIVE OFFICER</span>
+                            <p class="text-gray-400 leading-relaxed">Arquitecto de conceptos. Andres lidera la visión estética y el alma de cada producción en UtoFilms.</p>
+                        </div>
+                    </div>
+
+                    <!-- Member Ronald -->
+                    <div class="flex flex-col md:flex-row-reverse gap-10 items-center reveal">
+                        <div class="w-full md:w-80 h-[450px] bg-gray-900 border-r-4 border-[var(--neon-green)] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400" alt="Ronald" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                        </div>
+                        <div class="flex-1 md:text-right">
+                            <h3 class="text-5xl font-black mb-2 italic">RONALD</h3>
+                            <span class="text-[var(--neon-green)] font-bold text-sm tracking-[0.3em] block mb-6">DIRECTOR OF PHOTOGRAPHY</span>
+                            <p class="text-gray-400 leading-relaxed">El domador de la luz. Ronald es el responsable de que cada sombra y cada rayo de luz cuente una historia.</p>
+                        </div>
+                    </div>
+
+                    <!-- Member Diego -->
+                    <div class="flex flex-col md:flex-row gap-10 items-center reveal">
+                        <div class="w-full md:w-80 h-[450px] bg-gray-900 border-l-4 border-[var(--neon-green)] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400" alt="Diego" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-5xl font-black mb-2 italic">DIEGO</h3>
+                            <span class="text-[var(--neon-green)] font-bold text-sm tracking-[0.3em] block mb-6">SOUND ARCHITECT</span>
+                            <p class="text-gray-400 leading-relaxed">Diseñador de universos auditivos. Diego crea la atmósfera sonora que hace que la utopía se sienta real.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Intenso -->
+        <section id="contacto" class="py-32 px-10 relative">
+            <div class="absolute inset-0 bg-[var(--electric-purple)] opacity-10 pointer-events-none"></div>
+            <div class="max-w-5xl mx-auto glass border border-white/10 p-20 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-7xl font-black mb-6">LET'S <br> SYNC</h2>
+                    <p class="text-[var(--neon-green)] font-bold tracking-widest">TU VISIÓN + NUESTRA TÉCNICA = UTOPÍA</p>
+                </div>
+
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-8">
+                        <div class="group border-b border-white/20 pb-4 focus-within:border-[var(--neon-green)] transition">
+                            <label class="text-[10px] uppercase text-gray-500 tracking-widest block mb-2">Full Name</label>
+                            <input type="text" class="w-full bg-transparent outline-none font-bold text-xl uppercase">
+                        </div>
+                        <div class="group border-b border-white/20 pb-4 focus-within:border-[var(--neon-green)] transition">
+                            <label class="text-[10px] uppercase text-gray-500 tracking-widest block mb-2">Electronic Mail</label>
+                            <input type="email" class="w-full bg-transparent outline-none font-bold text-xl uppercase">
+                        </div>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="group border-b border-white/20 pb-4 focus-within:border-[var(--neon-green)] transition">
+                            <label class="text-[10px] uppercase text-gray-500 tracking-widest block mb-2">Brief Vision</label>
+                            <textarea rows="3" class="w-full bg-transparent outline-none font-bold text-xl uppercase resize-none"></textarea>
+                        </div>
+                        <button class="w-full py-6 bg-white text-black font-black uppercase tracking-widest hover:bg-[var(--neon-green)] transition duration-500">Transmit Data</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="p-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-10 bg-black">
+            <div class="text-4xl font-black tracking-tighter">UTO<span class="text-[var(--neon-green)]">FILMS</span></div>
+            <div class="flex gap-10 uppercase text-xs font-bold tracking-widest text-gray-500">
+                <a href="#" class="hover:text-white transition">Instagram</a>
+                <a href="#" class="hover:text-white transition">Vimeo</a>
+                <a href="#" class="hover:text-white transition">Behance</a>
+            </div>
+            <div class="text-[10px] text-gray-600 text-center md:text-right">
+                BASED IN THE FUTURE <br> ALL RIGHTS RESERVED 2026
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Intersection Observer for Reveal
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Magnetic Button Effect (Basic Skew)
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width/2;
+                const y = e.clientY - rect.top - rect.height/2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) skewX(-5deg)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0) skewX(0)`;
+            });
+        });
+    </script>
+</body>
+</html>
